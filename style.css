@@ -1,0 +1,180 @@
+/* GENERAL CSS RULES */
+
+body {
+  background-color: #3f3f3f;
+  margin: 0;
+}
+
+h2 {
+  color: white;
+}
+
+hr {
+  margin: 20px;
+}
+
+/* GRID GALLERY + LIGHTBOX CSS RULES */
+
+#grid-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+#container-for-grid-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+#container-for-grid-images img {
+  border: 8px solid white;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+#container-for-grid-images img:hover {
+  cursor: pointer;
+  transform: translateY(-10px);
+}
+
+#container-for-grid-images img:active {
+  transform: scale(0.9);
+}
+
+#container-for-lightbox {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+#lightbox {
+  position: relative;
+  width: 80%;
+  height: 60%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#lightbox button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  margin: 10px;
+  border: 2px solid black;
+  background-color: white;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+#lightbox button:hover:not([disabled]) {
+  filter: brightness(80%);
+  cursor: pointer;
+}
+
+#lightbox button:active:not([disabled]) {
+  transform: scale(0.8);
+}
+
+#lightbox button[disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+#lightbox img {
+  width: 60vw;
+  height: 45vh;
+  border: 8px solid white;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+}
+
+#close-btn {
+  position: absolute;
+  top: -30px;
+  right: 5px;
+}
+
+#lightbox-p {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.1em;
+  background-color: white;
+  padding: 10px 15px;
+  border: 2px solid black;
+  border-radius: 50px;
+}
+
+/* HORIZONTAL SCROLL GALLERY CSS RULES */
+
+#slider-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+#container-for-slider {
+  width: 90%;
+  display: flex;
+  overflow-x: scroll;
+  cursor: grab;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+#container-for-slider::-webkit-scrollbar {
+  display: none;
+}
+
+#container-for-slider img {
+  width: 60vw;
+  max-width: 500px;
+  height: 45vh;
+  max-height: 300px;
+  margin: 25px;
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: auto;
+  border: 8px solid white;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+}
+
+/* RESPONSIVE DESIGN CSS RULES */
+
+@media (max-width: 600px) {
+  #container-for-grid-images {
+    grid-template-columns: 1fr;
+  }
+  #lightbox {
+    width: 90%;
+    height: 70%;
+  }
+  #lightbox-p {
+    top: 15px;
+  }
+  #close-btn {
+    top: 15px;
+  }
+  #lightbox img {
+    width: 50vw;
+    height: 40vh;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  #container-for-grid-images {
+    grid-template-columns: 1fr 1fr;
+  }
+}
